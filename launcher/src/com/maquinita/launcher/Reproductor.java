@@ -131,7 +131,7 @@ public class Reproductor extends Activity {
         });
         video.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
             @Override public void onCompletion(MediaPlayer mp) {
-                sp.edit().remove("pos:" + actual()).apply();
+                sp.edit().remove("pos:" + actual()).putBoolean("visto:" + actual(), true).apply();
                 siguiente();
             }
         });
@@ -209,7 +209,10 @@ public class Reproductor extends Activity {
     void guardarPosicion() {
         if (video == null || lista == null) return;
         int pos = video.getCurrentPosition(), dur = video.getDuration();
-        if (dur > 0 && pos > 5000 && pos < dur - 10000) sp.edit().putInt("pos:" + actual(), pos).apply();
+        if (dur > 0 && pos > 5000 && pos < dur - 10000)
+            sp.edit().putInt("pos:" + actual(), pos).putLong("vis:" + actual(), System.currentTimeMillis()).apply();
+        else if (dur > 0 && pos >= dur - 10000)   // lo vio hasta los créditos
+            sp.edit().remove("pos:" + actual()).putBoolean("visto:" + actual(), true).apply();
     }
 
     @Override public boolean onKeyDown(int k, KeyEvent e) {

@@ -580,7 +580,7 @@ public class Principal extends Activity {
     void ejecutar(String accion) {
         switch (accion) {
             case APPS: abrirApps(); break;
-            case VIDEOS: startActivity(new Intent(this, Explorador.class).putExtra("modo", "medios")); break;
+            case VIDEOS: startActivity(new Intent(this, Videoteca.class)); break;
             case ARCHIVOS: startActivity(new Intent(this, Explorador.class).putExtra("modo", "archivos")); break;
             case FONDOS: abrirFondos(); break;
             case LIBERAR: liberarRam(); break;

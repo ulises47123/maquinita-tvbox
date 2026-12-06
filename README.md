@@ -37,6 +37,7 @@ Más detalles del diagnóstico inicial en [docs/diagnostico.md](docs/diagnostico
 ```
 launcher/         App de la tele (com.maquinita.launcher)
   Principal         launcher: 12 temas, 5 disposiciones, íconos neón generados en el aparato
+  Videoteca         videos como centro multimedia: portadas, Seguir viendo, series por carpeta
   Explorador        archivos: copiar, mover, renombrar, borrar, espacio libre, USB/SD
   Copiando          servicio que mantiene viva una copia larga (copia segura a .parcial)
   Reproductor       video con decodificación por hardware
