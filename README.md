@@ -43,7 +43,8 @@ launcher/         App de la tele (com.maquinita.launcher)
   Visor / Lector    imágenes / PDF, docx, HTML y texto
   EspejoServicio    espera al celular (TCP 47000, búsqueda por UDP 47001)
   Espejo            muestra la pantalla y el sonido del celular
-espejo-celular/   App del celular (com.maquinita.espejo) que manda la pantalla a la tele
+espejo-celular/   App del celular (com.maquinita.espejo): espejo de pantalla y control remoto
+control-ayudante/ Ayudante que aprieta las teclas en la maquinita (corre como root con app_process)
 scripts/          Ajustes del TV box por adb (zram, densidad, limpieza) y cómo revertirlos
 docs/             Diagnóstico del aparato
 ```
@@ -70,6 +71,24 @@ otro (`:espejo`): si uno se cuelga, el launcher sigue andando.
 - Al pedir permiso para grabar la pantalla hay que elegir **"Pantalla completa"**
   (con "una app" la imagen se congela).
 - Requiere Android 10 o más nuevo en el celular, y los dos en la misma red.
+
+## El control remoto desde el celular
+
+La app del celular tiene una pantalla **Control remoto**: cruceta, OK (OK largo = pulsación larga),
+Atrás, Inicio, Menú, volumen, silencio, ⏪ ⏯ ⏩ y un campo para **escribir en la tele** (buscar en
+YouTube, nombrar carpetas…). Las flechas se repiten si se mantienen apretadas y los botones de
+volumen del celular manejan el volumen de la tele mientras esa pantalla está abierta.
+
+Una app común de Android no puede apretar teclas en otras apps, así que en la maquinita corre un
+**ayudante** (`control-ayudante/`): un programa Java chiquito que init arranca como root con
+`app_process` en cada encendido. Escucha en TCP 47002 órdenes de texto (`K 19` = tecla,
+`L 23` = pulsación larga, `T hola` = escribir, `P` = ¿estás?) y las inyecta con `InputManager`.
+Solo acepta conexiones de la red local.
+
+```bash
+bash control-ayudante/compilar.sh
+bash control-ayudante/instalar.sh     # necesita adb root; agrega el servicio maq_control a init
+```
 
 ## Cómo compilar
 

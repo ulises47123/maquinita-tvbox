@@ -125,6 +125,15 @@ public class Inicio extends Activity {
             }
         });
         col.addView(detener, lp(dp(10)));
+        Button control = boton("🎮  Control remoto", 0xFF1B4A5A);
+        control.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                String ip = campoIp.getText().toString().trim();
+                if (!ip.isEmpty()) sp.edit().putString("ip", ip).apply();
+                startActivity(new Intent(Inicio.this, Control.class));
+            }
+        });
+        col.addView(control, lp(dp(10)));
 
         TextView ayuda = texto(13, 0x77FFFFFF, null);
         ayuda.setText("\nEl celular y la Maquinita tienen que estar en la misma red (Wi‑Fi de la casa).\n"
