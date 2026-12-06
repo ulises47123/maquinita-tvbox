@@ -1,22 +1,19 @@
-# Compilados y firmas (cada uno genera su propia firma.jks al compilar)
+# Compilados: los APK van en Releases de GitHub (ver README)
 build/
 *.apk
 *.idsig
-*.jks
-*.keystore
+control-ayudante/ayudante.jar
 rutas.local.sh
 
-# Fondos e íconos de terceros: no se suben (ver launcher/assets/fondos/LEEME.md)
-launcher/assets/fondos/*/
+# La firma de las apps NO se publica (con ella cualquiera podría firmar "actualizaciones" falsas)
+*.jks
+*.keystore
+
+# Material de trabajo pesado o de terceros: originales de fondos, íconos y APK de otras apps
 /fondos/
 /iconos/
 /apks/
-
-# Pruebas y cosas de trabajo
-/control/
-/control-android/
 /scratch_gh/
 captura*.png
 estado_previo.txt
 PLAN.md
-control-ayudante/ayudante.jar

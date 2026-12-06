@@ -32,6 +32,22 @@ El celular con el que se probó el espejo: **Xiaomi REDMI Note 15 (2510DRA23L), 
 
 Más detalles del diagnóstico inicial en [docs/diagnostico.md](docs/diagnostico.md).
 
+![Pantalla de inicio](docs/capturas/inicio.jpg)
+
+## Descargas
+
+Los APK listos para instalar están en la [última versión publicada (Releases)](https://github.com/ulises47123/maquinita-tvbox/releases/latest):
+
+| Archivo | Dónde va | Qué es |
+|---|---|---|
+| [**Maquinita.apk**](https://github.com/ulises47123/maquinita-tvbox/releases/latest/download/Maquinita.apk) | TV box | El launcher con todo adentro: pantalla de inicio con 12 temas y 5 disposiciones, **Videos** (videoteca con portadas, "Seguir viendo" y series), **Música** (álbumes, artistas, tapas, sigue sonando en segundo plano), **Archivos** (explorador para copiar, mover y renombrar, con pendrive y tarjeta), lector de PDF/Word/HTML, visor de fotos y el receptor del espejo del celular. Incluye 73 fondos. |
+| [**Espejo.apk**](https://github.com/ulises47123/maquinita-tvbox/releases/latest/download/Espejo.apk) | Celular (Android 10 o más nuevo) | Manda la pantalla y el sonido del celular a la tele (el celular se pone en 16:9 y en silencio mientras emite) y trae el **Control remoto**: cruceta, volumen, ⏯ y un teclado para escribir en la tele. |
+| [**ayudante.jar**](https://github.com/ulises47123/maquinita-tvbox/releases/latest/download/ayudante.jar) | TV box (con root) | El programita que recibe las teclas del Control remoto y las aprieta en la maquinita. Se instala con `control-ayudante/instalar.sh`. |
+
+Apps de otros que se usan junto con la Maquinita (no están en este repositorio, bajalas de su sitio
+oficial): [SmartTube](https://github.com/yuliskov/SmartTube) para YouTube y
+[LocalSend](https://github.com/localsend/localsend) para pasar archivos desde el celular.
+
 ## Qué hay en el repositorio
 
 ```
@@ -48,11 +64,23 @@ launcher/         App de la tele (com.maquinita.launcher)
 espejo-celular/   App del celular (com.maquinita.espejo): espejo de pantalla y control remoto
 control-ayudante/ Ayudante que aprieta las teclas en la maquinita (corre como root con app_process)
 scripts/          Ajustes del TV box por adb (zram, densidad, limpieza) y cómo revertirlos
-docs/             Diagnóstico del aparato
+control/          Borrador viejo: control desde la PC por adb (sin terminar, reemplazado por control-ayudante)
+control-android/  Borrador viejo: control desde el celular por adb (sin terminar, reemplazado)
+docs/             Diagnóstico del aparato, capturas y origen de cada fondo
 ```
 
 El explorador, el reproductor y el lector corren en un proceso aparte (`:video`), y el espejo en
 otro (`:espejo`): si uno se cuelga, el launcher sigue andando.
+
+| Videos | Una serie |
+|---|---|
+| ![Videos](docs/capturas/videos.jpg) | ![Serie](docs/capturas/series.jpg) |
+
+Los íconos se dibujan en el aparato con la paleta de cada tema:
+
+![Temas 1](docs/capturas/temas_1.jpg)
+![Temas 2](docs/capturas/temas_2.jpg)
+![Temas 3](docs/capturas/temas_3.jpg)
 
 ## El espejo del celular
 
@@ -104,14 +132,14 @@ bash espejo-celular/compilar.sh       # → espejo-celular/Espejo.apk
 ```
 
 La primera vez cada script crea su propia firma (`firma.jks`), que no se sube al repositorio.
-Los fondos de pantalla tampoco vienen incluidos: ver
-[launcher/assets/fondos/LEEME.md](launcher/assets/fondos/LEEME.md).
+Ojo: un APK firmado con otra firma no se instala encima de los de Releases; hay que desinstalar
+primero. El origen de los fondos está en [launcher/assets/fondos/LEEME.md](launcher/assets/fondos/LEEME.md).
 
 ## Cómo instalar en el TV box
 
 ```bash
 adb connect IP-DEL-TVBOX:5555
-adb install -r launcher/Maquinita.apk
+adb install -r Maquinita.apk
 adb shell input keyevent KEYCODE_HOME    # elegir Maquinita como pantalla de inicio
 ```
 
