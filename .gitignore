@@ -1,0 +1,21 @@
+# Compilados y firmas (cada uno genera su propia firma.jks al compilar)
+build/
+*.apk
+*.idsig
+*.jks
+*.keystore
+rutas.local.sh
+
+# Fondos e íconos de terceros: no se suben (ver launcher/assets/fondos/LEEME.md)
+launcher/assets/fondos/*/
+/fondos/
+/iconos/
+/apks/
+
+# Pruebas y cosas de trabajo
+/control/
+/control-android/
+/scratch_gh/
+captura*.png
+estado_previo.txt
+PLAN.md
