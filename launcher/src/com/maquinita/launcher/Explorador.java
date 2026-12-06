@@ -295,10 +295,19 @@ public class Explorador extends Activity {
             return;
         }
         switch (it.tipo) {
-            case VIDEO_T: case AUDIO_T: {
+            case AUDIO_T: {
+                // las canciones van al reproductor de música (sigue sonando al salir)
+                ArrayList<String> canciones = new ArrayList<>();
+                int indice = 0;
+                for (Item x : items) if (x.tipo == AUDIO_T) { if (x == it) indice = canciones.size(); canciones.add(x.f.getPath()); }
+                MusicaServicio.reproducir(this, canciones, indice, false);
+                startActivity(new Intent(this, Sonando.class));
+                break;
+            }
+            case VIDEO_T: {
                 ArrayList<String> hermanos = new ArrayList<>();
                 int indice = 0;
-                for (Item x : items) if (x.tipo == VIDEO_T || x.tipo == AUDIO_T) { if (x == it) indice = hermanos.size(); hermanos.add(x.f.getPath()); }
+                for (Item x : items) if (x.tipo == VIDEO_T) { if (x == it) indice = hermanos.size(); hermanos.add(x.f.getPath()); }
                 startActivity(new Intent(this, Reproductor.class).putStringArrayListExtra("lista", hermanos).putExtra("indice", indice));
                 break;
             }

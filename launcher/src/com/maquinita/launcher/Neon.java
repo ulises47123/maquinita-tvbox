@@ -31,12 +31,36 @@ final class Neon {
     static final class Estilo {
         final String id; final float sat, val, glow; final int relleno, gris, blanco;
         int tinte;   // != 0: todo el ícono en un solo tono (estilo monitor CRT)
+        int[] paleta;   // != null: cada color del ícono se lleva al más parecido de la paleta del tema
         Estilo(String id, float sat, float val, float glow, int relleno, int gris, int blanco) {
             this.id = id; this.sat = sat; this.val = val; this.glow = glow;
             this.relleno = relleno; this.gris = gris; this.blanco = blanco;
         }
         Estilo tinte(int c) { tinte = c; return this; }
     }
+    /**
+     * Estilo con la paleta del tema (idea de ImageGoNord y similares: recolorear a una paleta fija).
+     * El ícono conserva sus zonas, pero cada una toma el color de la paleta de tono más cercano.
+     */
+    static Estilo paleta(String id, float glow, int relleno, int blanco, int... colores) {
+        Estilo e = new Estilo(id, 1f, 1f, glow, relleno, colores[0], blanco);
+        e.paleta = colores;
+        return e;
+    }
+
+    static int cercano(Estilo e, float tono) {
+        int mejor = e.paleta[0];
+        float md = 999;
+        float[] hsv = new float[3];
+        for (int c : e.paleta) {
+            Color.colorToHSV(c, hsv);
+            float d = Math.abs(hsv[0] - tono);
+            d = Math.min(d, 360 - d);
+            if (d < md) { md = d; mejor = c; }
+        }
+        return mejor;
+    }
+
     static final Estilo NEON = new Estilo("neon", 0.80f, 1f, 1f, 0xB8100620, CIAN, 0xFFE8FDFF);
     static final Estilo PASTEL = new Estilo("pastel", 0.55f, 0.78f, 0.35f, 0xE6FFFFFF, 0xFF8A7BB8, 0xFF8F80C0);
     static final Estilo OSCURO = new Estilo("oscuro", 0.35f, 0.90f, 0.55f, 0xE0060608, 0xFF9A9AAE, 0xFFEDEDF2);
@@ -294,6 +318,7 @@ final class Neon {
         if (peso < 40) return e.gris;
         float h = (float) Math.toDegrees(Math.atan2(sy, sx));
         if (h < 0) h += 360;
+        if (e.paleta != null) return cercano(e, h);
         return Color.HSVToColor(new float[]{h, Math.min(1f, e.sat + 0.05f), e.val});
     }
 
@@ -311,6 +336,7 @@ final class Neon {
             // blancos y grises: el "blanco" del estilo; negros: el acento
             return hsv[2] > 0.6f ? e.blanco : acento;
         }
+        if (e.paleta != null) return cercano(e, hsv[0]);
         hsv[1] = e == NEON ? Math.max(hsv[1], e.sat) : e.sat;
         hsv[2] = e.val;
         return Color.HSVToColor(hsv);
@@ -394,7 +420,7 @@ final class Neon {
         linea.setStyle(Paint.Style.STROKE);
         linea.setStrokeJoin(Paint.Join.ROUND);
         Paint brillo = new Paint(linea);
-        brillo.setColor(e == NEON ? 0xCCFFFFFF : 0x00000000);
+        brillo.setColor(e.glow >= 0.9f ? 0xCCFFFFFF : 0x00000000);
         brillo.setStrokeWidth(0.7f);
 
         for (Trazo x : t) {
@@ -403,10 +429,11 @@ final class Neon {
             glow.setStrokeWidth(x.silueta ? 6f : 4.5f);
             c.drawPath(p, glow);
         }
+        float grosor = e.glow < 0.5f ? 1.5f : 1f;   // sin resplandor la línea tiene que hacerse ver sola
         for (Trazo x : t) {
             Path p = camino(x.p);
             linea.setColor(x.color);
-            linea.setStrokeWidth(x.silueta ? 2.4f : 1.8f);
+            linea.setStrokeWidth((x.silueta ? 2.4f : 1.8f) * grosor);
             c.drawPath(p, linea);
             c.drawPath(p, brillo);
         }

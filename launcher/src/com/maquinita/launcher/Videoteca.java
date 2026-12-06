@@ -406,7 +406,7 @@ public class Videoteca extends Activity {
             primero = fila("Agregados hace poco", recientes.subList(0, Math.min(12, recientes.size())), primero);
         if (!carpetas.isEmpty()) primero = fila("Series y carpetas", carpetas, primero);
         if (!sueltos.isEmpty()) primero = fila("Películas y videos", sueltos, primero);
-        if (!musica.isEmpty()) primero = fila("Música", musica, primero);
+        // la música tiene su propia pantalla (Música)
         Item ex = new Item();
         ex.clase = EXPLORAR;
         ex.titulo = "Explorar carpetas";

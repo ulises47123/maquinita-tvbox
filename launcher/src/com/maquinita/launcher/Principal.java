@@ -121,45 +121,58 @@ public class Principal extends Activity {
 
     static final Tema[] TEMAS;
     static {
-        Tema s = tema("synthwave", "Neón Synthwave (cian y rosa)", ARRIBA_IZQ, Neon.NEON);
+        Tema s = tema("synthwave", "Neón Synthwave (cian y rosa)", ARRIBA_IZQ,
+                Neon.paleta("synthwave", 1f, 0xB8100620, 0xFFE8FDFF, 0xFF2BF3FF, 0xFFFF2BD6, 0xFF9B5CFF));
         s.foco = 0xFF2BF3FF; s.hover = 0xFFFF2BD6; s.relleno = 0x9910061E; s.rellenoFoco = 0xDD1A0B2E;
         s.textoFecha = 0xFFFFC8F4; s.sombraReloj = 0xFF2BF3FF;
 
-        Tema c = tema("cyberpunk", "Neón Cyberpunk (amarillo y cian)", ARRIBA_DER, Neon.NEON);
+        Tema c = tema("cyberpunk", "Neón Cyberpunk (amarillo y cian)", ARRIBA_DER,
+                Neon.paleta("cyberpunk", 1f, 0xB8101008, 0xFFFFFBD0, 0xFFFCEE0A, 0xFF2BF3FF, 0xFFFF2B4E));
         c.foco = 0xFFFCEE0A; c.hover = 0xFF2BF3FF; c.relleno = 0x99101008; c.rellenoFoco = 0xDD1C1A00;
         c.borde = 0x55FCEE0A; c.texto = 0xFFFCEE0A; c.textoFecha = 0xFFB8FBFF; c.sombraReloj = 0xFFFF2B4E;
         c.fuente = "sans-serif-condensed"; c.estiloFuente = Typeface.BOLD;
 
-        Tema k = tema("tokio", "Neón Tokio (rosa y violeta)", CENTRO, Neon.NEON);
+        Tema k = tema("tokio", "Neón Tokio (rosa y violeta)", CENTRO,
+                Neon.paleta("tokio", 1f, 0xB8200018, 0xFFFFE3F8, 0xFFFF2BD6, 0xFF9B5CFF, 0xFF7FDBFF));
         k.foco = 0xFFFF2BD6; k.hover = 0xFF9B5CFF; k.relleno = 0x99200018; k.rellenoFoco = 0xDD2E0B26;
         k.borde = 0x55FF9BEA; k.textoFecha = 0xFFE3C8FF; k.sombraReloj = 0xFFFF2BD6;
         k.gradArriba = new int[]{0x70000008, 0x00000000};
 
-        Tema p = tema("pastel", "Pastel", ARRIBA_CENTRO, Neon.PASTEL);
+        // pastel: líneas más oscuras, si no se pierden sobre las tarjetas blancas
+        Tema p = tema("pastel", "Pastel", ARRIBA_CENTRO, Neon.paleta("pastel3", 0.3f, 0xE6FFFFFF, 0xFF5A4A80,
+                0xFFD04A88, 0xFF3F88D0, 0xFF7A5AC0, 0xFF3F9F7A, 0xFFD08A30));
         p.foco = 0xFFFF8FC0; p.hover = 0xFF8FD3FF; p.relleno = 0xB0FFFFFF; p.rellenoFoco = 0xF0FFFFFF;
         p.borde = 0x88FFFFFF; p.texto = 0xFF5A4E7A; p.textoFecha = 0xFF8A6FA8; p.textoMosaico = 0xFF5A4E7A;
         p.sombraReloj = 0xFFFFFFFF; p.fuente = "sans-serif-light"; p.claro = true; p.capa = 0xF2FFF6FB;
         p.gradArriba = new int[]{0x99FFF5FA, 0x00FFFFFF};
         p.gradAbajo = new int[]{0x00FFFFFF, 0xB0FFF0F7};
 
-        Tema o = tema("oscuro", "Oscuro", ABAJO_IZQ, Neon.OSCURO);
+        // oscuro: monocromo blanco suave, elegante
+        Tema o = tema("oscuro", "Oscuro", ABAJO_IZQ,
+                new Neon.Estilo("oscuro3", 1f, 1f, 0.45f, 0xE0060608, 0xFF9A9AAE, 0xFFF0F0F6).tinte(0xFFD8D8EA));
         o.foco = 0xFFE6E6F0; o.hover = 0xFF7C7CFF; o.relleno = 0xB0000000; o.rellenoFoco = 0xE6141418;
         o.borde = 0x33FFFFFF; o.texto = 0xFFF0F0F4; o.textoFecha = 0xFF9A9AAE; o.sombraReloj = 0x00000000;
         o.gradArriba = new int[]{0xA0000000, 0x00000000};
         o.gradAbajo = new int[]{0x00000000, 0xF0000000}; o.capa = 0xF4050507;
 
         // Temas inspirados en paletas populares de r/unixporn y GitHub
-        Tema dr = paleta("dracula", "Dracula", ARRIBA_IZQ, CARRUSEL, Neon.NEON, 0xFF282A36,
+        Tema dr = paleta("dracula", "Dracula", ARRIBA_IZQ, CARRUSEL, Neon.paleta("dracula", 0.9f, 0xB8282A36, 0xFFF8F8F2,
+                0xFFBD93F9, 0xFFFF79C6, 0xFF8BE9FD, 0xFF50FA7B, 0xFFFFB86C, 0xFFFF5555, 0xFFF1FA8C), 0xFF282A36,
                 0xFFBD93F9, 0xFFFF79C6, 0xFF343746, 0xFFF8F8F2, 0xFFFF79C6, "sans-serif-medium");
-        Tema no = paleta("nord", "Nord (azul hielo)", ARRIBA_DER, CATEGORIAS, Neon.OSCURO, 0xFF2E3440,
+        Tema no = paleta("nord", "Nord (azul hielo)", ARRIBA_DER, CATEGORIAS, Neon.paleta("nord2", 0.45f, 0xC02E3440, 0xFFECEFF4,
+                0xFF88C0D0, 0xFF81A1C1, 0xFF8FBCBB, 0xFFA3BE8C, 0xFFEBCB8B, 0xFFD08770, 0xFFBF616A, 0xFFB48EAD), 0xFF2E3440,
                 0xFF88C0D0, 0xFF81A1C1, 0xFF3B4252, 0xFFECEFF4, 0xFF88C0D0, "sans-serif-light");
-        Tema tn = paleta("tokyonight", "Tokyo Night", ARRIBA_DER, LATERAL, Neon.NEON, 0xFF1A1B26,
+        Tema tn = paleta("tokyonight", "Tokyo Night", ARRIBA_DER, LATERAL, Neon.paleta("tokyonight", 0.9f, 0xB81A1B26, 0xFFC0CAF5,
+                0xFF2AC3DE, 0xFF7AA2F7, 0xFFBB9AF7, 0xFF9ECE6A, 0xFFE0AF68, 0xFFF7768E), 0xFF1A1B26,
                 0xFF2AC3DE, 0xFF7AA2F7, 0xFF24283B, 0xFFC0CAF5, 0xFFBB9AF7, "sans-serif-condensed");
-        Tema rp = paleta("rosepine", "Rosé Pine", ARRIBA_IZQ, DOS_FILAS, Neon.NEON, 0xFF191724,
+        Tema rp = paleta("rosepine", "Rosé Pine", ARRIBA_IZQ, DOS_FILAS, Neon.paleta("rosepine", 0.6f, 0xB8191724, 0xFFE0DEF4,
+                0xFFC4A7E7, 0xFFEBBCBA, 0xFF9CCFD8, 0xFFF6C177, 0xFFEB6F92), 0xFF191724,
                 0xFFC4A7E7, 0xFFEBBCBA, 0xFF1F1D2E, 0xFFE0DEF4, 0xFFEBBCBA, "serif");
-        Tema gb = paleta("gruvbox", "Gruvbox (cálido retro)", ARRIBA_IZQ, CATEGORIAS, Neon.OSCURO, 0xFF282828,
+        Tema gb = paleta("gruvbox", "Gruvbox (cálido retro)", ARRIBA_IZQ, CATEGORIAS, Neon.paleta("gruvbox2", 0.45f, 0xC0282828, 0xFFFBF1C7,
+                0xFFFABD2F, 0xFF83A598, 0xFFFE8019, 0xFFB8BB26, 0xFFFB4934, 0xFFD3869B, 0xFF8EC07C), 0xFF282828,
                 0xFFFABD2F, 0xFF83A598, 0xFF3C3836, 0xFFFBF1C7, 0xFFFE8019, "monospace");
-        Tema cm = paleta("catppuccin", "Catppuccin Mocha", ARRIBA_CENTRO, CARRUSEL, Neon.NEON, 0xFF1E1E2E,
+        Tema cm = paleta("catppuccin", "Catppuccin Mocha", ARRIBA_CENTRO, CARRUSEL, Neon.paleta("catppuccin", 0.8f, 0xB81E1E2E, 0xFFCDD6F4,
+                0xFFCBA6F7, 0xFF89B4FA, 0xFFF5C2E7, 0xFFA6E3A1, 0xFFF9E2AF, 0xFFFAB387, 0xFF94E2D5, 0xFFF38BA8), 0xFF1E1E2E,
                 0xFFCBA6F7, 0xFF89B4FA, 0xFF313244, 0xFFCDD6F4, 0xFFF5C2E7, "sans-serif-thin");
         Tema crt = paleta("crt", "CRT retro (verde fósforo)", ARRIBA_DER, LATERAL, Neon.CRT, 0xFF0A0F0A,
                 0xFF33FF66, 0xFF1B8A3A, 0xFF0F1A0F, 0xFFB6FFC8, 0xFF33FF66, "monospace");
@@ -169,14 +182,15 @@ public class Principal extends Activity {
     }
 
     static final String APPS = "_apps", FONDOS = "_fondos", LIBERAR = "_liberar", AJUSTES = "_ajustes",
-            VIDEOS = "_videos", ARCHIVOS = "_archivos";
-    static final String[] UTILES = {VIDEOS, ARCHIVOS, APPS, FONDOS, LIBERAR, AJUSTES};
+            VIDEOS = "_videos", ARCHIVOS = "_archivos", MUSICA = "_musica";
+    static final String[] UTILES = {VIDEOS, MUSICA, ARCHIVOS, APPS, FONDOS, LIBERAR, AJUSTES};
     static final String[] CATEGORIAS_NOMBRES = {"Ver", "Apps", "Maquinita"};
 
     // Accesos de la portada: nombre, acción (paquete o botón propio), categoría. Se omiten apps no instaladas.
     static final String[][] ACCESOS = {
             {"YouTube", "org.smarttube.stable", "0"},
             {"Videos", VIDEOS, "0"},
+            {"Música", MUSICA, "0"},
             {"Archivos", ARCHIVOS, "1"},
             {"LocalSend", "org.localsend.localsend_app", "1"},
             {"Tienda", "com.aurora.store", "1"},
@@ -415,7 +429,10 @@ public class Principal extends Activity {
         LinearLayout f = lineal(LinearLayout.HORIZONTAL);
         f.setGravity(Gravity.CENTER);
         f.setPadding(px(20), px(20), px(20), px(20));
-        for (String[] a : accesos(-1)) f.addView(mosaico(a[0], icono(a[1]), a[1], 122, 138, 76, 17, false, 1.12f));
+        List<String[]> l = accesos(-1);
+        // que entren todos en 1280: con muchos accesos las tarjetas se achican un poco
+        int w = Math.min(122, 1240 / Math.max(1, l.size()) - 16), ic = Math.min(76, w - 34);
+        for (String[] a : l) f.addView(mosaico(a[0], icono(a[1]), a[1], w, 138, ic, w < 115 ? 16 : 17, false, 1.12f));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
         lp.setMargins(0, 0, 0, px(34));
         zona.addView(f, lp);
@@ -581,6 +598,7 @@ public class Principal extends Activity {
         switch (accion) {
             case APPS: abrirApps(); break;
             case VIDEOS: startActivity(new Intent(this, Videoteca.class)); break;
+            case MUSICA: startActivity(new Intent(this, Musica.class)); break;
             case ARCHIVOS: startActivity(new Intent(this, Explorador.class).putExtra("modo", "archivos")); break;
             case FONDOS: abrirFondos(); break;
             case LIBERAR: liberarRam(); break;
@@ -715,7 +733,7 @@ public class Principal extends Activity {
             try { orig = ri != null ? ri.loadIcon(getPackageManager()) : getPackageManager().getApplicationIcon(pkg); }
             catch (Exception ignored) {}
             if (orig == null) orig = emoji("?", px(76));
-            d = originales || t.estilo != Neon.NEON ? orig : resplandor(orig);
+            d = originales || t.estilo.glow < 0.9f ? orig : resplandor(orig);
         }
         iconos.put(pkg, d);
         return d;
@@ -735,6 +753,7 @@ public class Principal extends Activity {
         switch (clave) {
             case APPS: return dibujoApps(tam);
             case VIDEOS: return emoji(cp(0x1F3AC), tam);              // claqueta
+            case MUSICA: return emoji(cp(0x1F3A7), tam);              // auriculares
             case ARCHIVOS: return emoji(cp(0x1F4C2), tam);            // carpeta abierta
             case FONDOS: return emoji(cp(0x1F3A8), tam);              // paleta
             case LIBERAR: return emoji(cp(0x26A1), tam);              // rayo
